@@ -48,11 +48,24 @@ function RegisterPage() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (fullName.trim().length < 2) return toast.error("Enter your full name.");
-    if (role !== "student" && orgName.trim().length < 2)
-      return toast.error(role === "issuer" ? "Enter your organisation name." : "Enter your company name.");
-    if (password.length < 8) return toast.error("Password must be at least 8 characters.");
-    if (password !== confirm) return toast.error("Passwords do not match.");
+    if (fullName.trim().length < 2) {
+      toast.error("Enter your full name.");
+      return;
+    }
+    if (role !== "student" && orgName.trim().length < 2) {
+      toast.error(
+        role === "issuer" ? "Enter your organisation name." : "Enter your company name.",
+      );
+      return;
+    }
+    if (password.length < 8) {
+      toast.error("Password must be at least 8 characters.");
+      return;
+    }
+    if (password !== confirm) {
+      toast.error("Passwords do not match.");
+      return;
+    }
 
     setLoading(true);
     const { data, error } = await supabase.auth.signUp({
