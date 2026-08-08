@@ -24,6 +24,33 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as StudentRouteImport } from './routes/student'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VerifyRouteImport } from './routes/verify'
+import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
+import { Route as AdminCredentialsRouteImport } from './routes/admin.credentials'
+import { Route as AdminIssuersRouteImport } from './routes/admin.issuers'
+import { Route as AdminRecruitersRouteImport } from './routes/admin.recruiters'
+import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
+import { Route as AdminStudentsRouteImport } from './routes/admin.students'
+import { Route as AdminUsersRouteImport } from './routes/admin.users'
+import { Route as AdminVerificationRouteImport } from './routes/admin.verification'
+import { Route as IssuerCredentialsRouteImport } from './routes/issuer.credentials'
+import { Route as IssuerInternshipsRouteImport } from './routes/issuer.internships'
+import { Route as IssuerProfileRouteImport } from './routes/issuer.profile'
+import { Route as IssuerSettingsRouteImport } from './routes/issuer.settings'
+import { Route as IssuerStudentsRouteImport } from './routes/issuer.students'
+import { Route as IssuerVerificationRouteImport } from './routes/issuer.verification'
+import { Route as RecruiterJobMatchingRouteImport } from './routes/recruiter.job-matching'
+import { Route as RecruiterSearchRouteImport } from './routes/recruiter.search'
+import { Route as RecruiterSettingsRouteImport } from './routes/recruiter.settings'
+import { Route as RecruiterStudentsRouteImport } from './routes/recruiter.students'
+import { Route as RecruiterVerifyRouteImport } from './routes/recruiter.verify'
+import { Route as StudentCredentialsRouteImport } from './routes/student.credentials'
+import { Route as StudentEducationRouteImport } from './routes/student.education'
+import { Route as StudentInternshipsRouteImport } from './routes/student.internships'
+import { Route as StudentProfileRouteImport } from './routes/student.profile'
+import { Route as StudentProjectsRouteImport } from './routes/student.projects'
+import { Route as StudentSettingsRouteImport } from './routes/student.settings'
+import { Route as StudentSkillsRouteImport } from './routes/student.skills'
+import { Route as StudentVerificationRouteImport } from './routes/student.verification'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -100,58 +127,274 @@ const VerifyRoute = VerifyRouteImport.update({
   path: '/verify',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCredentialsRoute = AdminCredentialsRouteImport.update({
+  id: '/credentials',
+  path: '/credentials',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminIssuersRoute = AdminIssuersRouteImport.update({
+  id: '/issuers',
+  path: '/issuers',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRecruitersRoute = AdminRecruitersRouteImport.update({
+  id: '/recruiters',
+  path: '/recruiters',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminStudentsRoute = AdminStudentsRouteImport.update({
+  id: '/students',
+  path: '/students',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminVerificationRoute = AdminVerificationRouteImport.update({
+  id: '/verification',
+  path: '/verification',
+  getParentRoute: () => AdminRoute,
+} as any)
+const IssuerCredentialsRoute = IssuerCredentialsRouteImport.update({
+  id: '/credentials',
+  path: '/credentials',
+  getParentRoute: () => IssuerRoute,
+} as any)
+const IssuerInternshipsRoute = IssuerInternshipsRouteImport.update({
+  id: '/internships',
+  path: '/internships',
+  getParentRoute: () => IssuerRoute,
+} as any)
+const IssuerProfileRoute = IssuerProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => IssuerRoute,
+} as any)
+const IssuerSettingsRoute = IssuerSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => IssuerRoute,
+} as any)
+const IssuerStudentsRoute = IssuerStudentsRouteImport.update({
+  id: '/students',
+  path: '/students',
+  getParentRoute: () => IssuerRoute,
+} as any)
+const IssuerVerificationRoute = IssuerVerificationRouteImport.update({
+  id: '/verification',
+  path: '/verification',
+  getParentRoute: () => IssuerRoute,
+} as any)
+const RecruiterJobMatchingRoute = RecruiterJobMatchingRouteImport.update({
+  id: '/job-matching',
+  path: '/job-matching',
+  getParentRoute: () => RecruiterRoute,
+} as any)
+const RecruiterSearchRoute = RecruiterSearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => RecruiterRoute,
+} as any)
+const RecruiterSettingsRoute = RecruiterSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => RecruiterRoute,
+} as any)
+const RecruiterStudentsRoute = RecruiterStudentsRouteImport.update({
+  id: '/students',
+  path: '/students',
+  getParentRoute: () => RecruiterRoute,
+} as any)
+const RecruiterVerifyRoute = RecruiterVerifyRouteImport.update({
+  id: '/verify',
+  path: '/verify',
+  getParentRoute: () => RecruiterRoute,
+} as any)
+const StudentCredentialsRoute = StudentCredentialsRouteImport.update({
+  id: '/credentials',
+  path: '/credentials',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentEducationRoute = StudentEducationRouteImport.update({
+  id: '/education',
+  path: '/education',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentInternshipsRoute = StudentInternshipsRouteImport.update({
+  id: '/internships',
+  path: '/internships',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentProfileRoute = StudentProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentProjectsRoute = StudentProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentSettingsRoute = StudentSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentSkillsRoute = StudentSkillsRouteImport.update({
+  id: '/skills',
+  path: '/skills',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentVerificationRoute = StudentVerificationRouteImport.update({
+  id: '/verification',
+  path: '/verification',
+  getParentRoute: () => StudentRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/how-it-works': typeof HowItWorksRoute
-  '/issuer': typeof IssuerRoute
+  '/issuer': typeof IssuerRouteWithChildren
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
-  '/recruiter': typeof RecruiterRoute
+  '/recruiter': typeof RecruiterRouteWithChildren
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/student': typeof StudentRoute
+  '/student': typeof StudentRouteWithChildren
   '/terms': typeof TermsRoute
   '/verify': typeof VerifyRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/credentials': typeof AdminCredentialsRoute
+  '/admin/issuers': typeof AdminIssuersRoute
+  '/admin/recruiters': typeof AdminRecruitersRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/students': typeof AdminStudentsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/admin/verification': typeof AdminVerificationRoute
+  '/issuer/credentials': typeof IssuerCredentialsRoute
+  '/issuer/internships': typeof IssuerInternshipsRoute
+  '/issuer/profile': typeof IssuerProfileRoute
+  '/issuer/settings': typeof IssuerSettingsRoute
+  '/issuer/students': typeof IssuerStudentsRoute
+  '/issuer/verification': typeof IssuerVerificationRoute
+  '/recruiter/job-matching': typeof RecruiterJobMatchingRoute
+  '/recruiter/search': typeof RecruiterSearchRoute
+  '/recruiter/settings': typeof RecruiterSettingsRoute
+  '/recruiter/students': typeof RecruiterStudentsRoute
+  '/recruiter/verify': typeof RecruiterVerifyRoute
+  '/student/credentials': typeof StudentCredentialsRoute
+  '/student/education': typeof StudentEducationRoute
+  '/student/internships': typeof StudentInternshipsRoute
+  '/student/profile': typeof StudentProfileRoute
+  '/student/projects': typeof StudentProjectsRoute
+  '/student/settings': typeof StudentSettingsRoute
+  '/student/skills': typeof StudentSkillsRoute
+  '/student/verification': typeof StudentVerificationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/how-it-works': typeof HowItWorksRoute
-  '/issuer': typeof IssuerRoute
+  '/issuer': typeof IssuerRouteWithChildren
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
-  '/recruiter': typeof RecruiterRoute
+  '/recruiter': typeof RecruiterRouteWithChildren
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/student': typeof StudentRoute
+  '/student': typeof StudentRouteWithChildren
   '/terms': typeof TermsRoute
   '/verify': typeof VerifyRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/credentials': typeof AdminCredentialsRoute
+  '/admin/issuers': typeof AdminIssuersRoute
+  '/admin/recruiters': typeof AdminRecruitersRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/students': typeof AdminStudentsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/admin/verification': typeof AdminVerificationRoute
+  '/issuer/credentials': typeof IssuerCredentialsRoute
+  '/issuer/internships': typeof IssuerInternshipsRoute
+  '/issuer/profile': typeof IssuerProfileRoute
+  '/issuer/settings': typeof IssuerSettingsRoute
+  '/issuer/students': typeof IssuerStudentsRoute
+  '/issuer/verification': typeof IssuerVerificationRoute
+  '/recruiter/job-matching': typeof RecruiterJobMatchingRoute
+  '/recruiter/search': typeof RecruiterSearchRoute
+  '/recruiter/settings': typeof RecruiterSettingsRoute
+  '/recruiter/students': typeof RecruiterStudentsRoute
+  '/recruiter/verify': typeof RecruiterVerifyRoute
+  '/student/credentials': typeof StudentCredentialsRoute
+  '/student/education': typeof StudentEducationRoute
+  '/student/internships': typeof StudentInternshipsRoute
+  '/student/profile': typeof StudentProfileRoute
+  '/student/projects': typeof StudentProjectsRoute
+  '/student/settings': typeof StudentSettingsRoute
+  '/student/skills': typeof StudentSkillsRoute
+  '/student/verification': typeof StudentVerificationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/how-it-works': typeof HowItWorksRoute
-  '/issuer': typeof IssuerRoute
+  '/issuer': typeof IssuerRouteWithChildren
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
-  '/recruiter': typeof RecruiterRoute
+  '/recruiter': typeof RecruiterRouteWithChildren
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
-  '/student': typeof StudentRoute
+  '/student': typeof StudentRouteWithChildren
   '/terms': typeof TermsRoute
   '/verify': typeof VerifyRoute
+  '/admin/analytics': typeof AdminAnalyticsRoute
+  '/admin/credentials': typeof AdminCredentialsRoute
+  '/admin/issuers': typeof AdminIssuersRoute
+  '/admin/recruiters': typeof AdminRecruitersRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/students': typeof AdminStudentsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/admin/verification': typeof AdminVerificationRoute
+  '/issuer/credentials': typeof IssuerCredentialsRoute
+  '/issuer/internships': typeof IssuerInternshipsRoute
+  '/issuer/profile': typeof IssuerProfileRoute
+  '/issuer/settings': typeof IssuerSettingsRoute
+  '/issuer/students': typeof IssuerStudentsRoute
+  '/issuer/verification': typeof IssuerVerificationRoute
+  '/recruiter/job-matching': typeof RecruiterJobMatchingRoute
+  '/recruiter/search': typeof RecruiterSearchRoute
+  '/recruiter/settings': typeof RecruiterSettingsRoute
+  '/recruiter/students': typeof RecruiterStudentsRoute
+  '/recruiter/verify': typeof RecruiterVerifyRoute
+  '/student/credentials': typeof StudentCredentialsRoute
+  '/student/education': typeof StudentEducationRoute
+  '/student/internships': typeof StudentInternshipsRoute
+  '/student/profile': typeof StudentProfileRoute
+  '/student/projects': typeof StudentProjectsRoute
+  '/student/settings': typeof StudentSettingsRoute
+  '/student/skills': typeof StudentSkillsRoute
+  '/student/verification': typeof StudentVerificationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -171,6 +414,33 @@ export interface FileRouteTypes {
     | '/student'
     | '/terms'
     | '/verify'
+    | '/admin/analytics'
+    | '/admin/credentials'
+    | '/admin/issuers'
+    | '/admin/recruiters'
+    | '/admin/settings'
+    | '/admin/students'
+    | '/admin/users'
+    | '/admin/verification'
+    | '/issuer/credentials'
+    | '/issuer/internships'
+    | '/issuer/profile'
+    | '/issuer/settings'
+    | '/issuer/students'
+    | '/issuer/verification'
+    | '/recruiter/job-matching'
+    | '/recruiter/search'
+    | '/recruiter/settings'
+    | '/recruiter/students'
+    | '/recruiter/verify'
+    | '/student/credentials'
+    | '/student/education'
+    | '/student/internships'
+    | '/student/profile'
+    | '/student/projects'
+    | '/student/settings'
+    | '/student/skills'
+    | '/student/verification'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -188,6 +458,33 @@ export interface FileRouteTypes {
     | '/student'
     | '/terms'
     | '/verify'
+    | '/admin/analytics'
+    | '/admin/credentials'
+    | '/admin/issuers'
+    | '/admin/recruiters'
+    | '/admin/settings'
+    | '/admin/students'
+    | '/admin/users'
+    | '/admin/verification'
+    | '/issuer/credentials'
+    | '/issuer/internships'
+    | '/issuer/profile'
+    | '/issuer/settings'
+    | '/issuer/students'
+    | '/issuer/verification'
+    | '/recruiter/job-matching'
+    | '/recruiter/search'
+    | '/recruiter/settings'
+    | '/recruiter/students'
+    | '/recruiter/verify'
+    | '/student/credentials'
+    | '/student/education'
+    | '/student/internships'
+    | '/student/profile'
+    | '/student/projects'
+    | '/student/settings'
+    | '/student/skills'
+    | '/student/verification'
   id:
     | '__root__'
     | '/'
@@ -205,22 +502,49 @@ export interface FileRouteTypes {
     | '/student'
     | '/terms'
     | '/verify'
+    | '/admin/analytics'
+    | '/admin/credentials'
+    | '/admin/issuers'
+    | '/admin/recruiters'
+    | '/admin/settings'
+    | '/admin/students'
+    | '/admin/users'
+    | '/admin/verification'
+    | '/issuer/credentials'
+    | '/issuer/internships'
+    | '/issuer/profile'
+    | '/issuer/settings'
+    | '/issuer/students'
+    | '/issuer/verification'
+    | '/recruiter/job-matching'
+    | '/recruiter/search'
+    | '/recruiter/settings'
+    | '/recruiter/students'
+    | '/recruiter/verify'
+    | '/student/credentials'
+    | '/student/education'
+    | '/student/internships'
+    | '/student/profile'
+    | '/student/projects'
+    | '/student/settings'
+    | '/student/skills'
+    | '/student/verification'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  AdminRoute: typeof AdminRoute
+  AdminRoute: typeof AdminRouteWithChildren
   ContactRoute: typeof ContactRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   HowItWorksRoute: typeof HowItWorksRoute
-  IssuerRoute: typeof IssuerRoute
+  IssuerRoute: typeof IssuerRouteWithChildren
   LoginRoute: typeof LoginRoute
   PrivacyRoute: typeof PrivacyRoute
-  RecruiterRoute: typeof RecruiterRoute
+  RecruiterRoute: typeof RecruiterRouteWithChildren
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
-  StudentRoute: typeof StudentRoute
+  StudentRoute: typeof StudentRouteWithChildren
   TermsRoute: typeof TermsRoute
   VerifyRoute: typeof VerifyRoute
 }
@@ -332,23 +656,302 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/analytics': {
+      id: '/admin/analytics'
+      path: '/analytics'
+      fullPath: '/admin/analytics'
+      preLoaderRoute: typeof AdminAnalyticsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/credentials': {
+      id: '/admin/credentials'
+      path: '/credentials'
+      fullPath: '/admin/credentials'
+      preLoaderRoute: typeof AdminCredentialsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/issuers': {
+      id: '/admin/issuers'
+      path: '/issuers'
+      fullPath: '/admin/issuers'
+      preLoaderRoute: typeof AdminIssuersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/recruiters': {
+      id: '/admin/recruiters'
+      path: '/recruiters'
+      fullPath: '/admin/recruiters'
+      preLoaderRoute: typeof AdminRecruitersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/students': {
+      id: '/admin/students'
+      path: '/students'
+      fullPath: '/admin/students'
+      preLoaderRoute: typeof AdminStudentsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/verification': {
+      id: '/admin/verification'
+      path: '/verification'
+      fullPath: '/admin/verification'
+      preLoaderRoute: typeof AdminVerificationRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/issuer/credentials': {
+      id: '/issuer/credentials'
+      path: '/credentials'
+      fullPath: '/issuer/credentials'
+      preLoaderRoute: typeof IssuerCredentialsRouteImport
+      parentRoute: typeof IssuerRoute
+    }
+    '/issuer/internships': {
+      id: '/issuer/internships'
+      path: '/internships'
+      fullPath: '/issuer/internships'
+      preLoaderRoute: typeof IssuerInternshipsRouteImport
+      parentRoute: typeof IssuerRoute
+    }
+    '/issuer/profile': {
+      id: '/issuer/profile'
+      path: '/profile'
+      fullPath: '/issuer/profile'
+      preLoaderRoute: typeof IssuerProfileRouteImport
+      parentRoute: typeof IssuerRoute
+    }
+    '/issuer/settings': {
+      id: '/issuer/settings'
+      path: '/settings'
+      fullPath: '/issuer/settings'
+      preLoaderRoute: typeof IssuerSettingsRouteImport
+      parentRoute: typeof IssuerRoute
+    }
+    '/issuer/students': {
+      id: '/issuer/students'
+      path: '/students'
+      fullPath: '/issuer/students'
+      preLoaderRoute: typeof IssuerStudentsRouteImport
+      parentRoute: typeof IssuerRoute
+    }
+    '/issuer/verification': {
+      id: '/issuer/verification'
+      path: '/verification'
+      fullPath: '/issuer/verification'
+      preLoaderRoute: typeof IssuerVerificationRouteImport
+      parentRoute: typeof IssuerRoute
+    }
+    '/recruiter/job-matching': {
+      id: '/recruiter/job-matching'
+      path: '/job-matching'
+      fullPath: '/recruiter/job-matching'
+      preLoaderRoute: typeof RecruiterJobMatchingRouteImport
+      parentRoute: typeof RecruiterRoute
+    }
+    '/recruiter/search': {
+      id: '/recruiter/search'
+      path: '/search'
+      fullPath: '/recruiter/search'
+      preLoaderRoute: typeof RecruiterSearchRouteImport
+      parentRoute: typeof RecruiterRoute
+    }
+    '/recruiter/settings': {
+      id: '/recruiter/settings'
+      path: '/settings'
+      fullPath: '/recruiter/settings'
+      preLoaderRoute: typeof RecruiterSettingsRouteImport
+      parentRoute: typeof RecruiterRoute
+    }
+    '/recruiter/students': {
+      id: '/recruiter/students'
+      path: '/students'
+      fullPath: '/recruiter/students'
+      preLoaderRoute: typeof RecruiterStudentsRouteImport
+      parentRoute: typeof RecruiterRoute
+    }
+    '/recruiter/verify': {
+      id: '/recruiter/verify'
+      path: '/verify'
+      fullPath: '/recruiter/verify'
+      preLoaderRoute: typeof RecruiterVerifyRouteImport
+      parentRoute: typeof RecruiterRoute
+    }
+    '/student/credentials': {
+      id: '/student/credentials'
+      path: '/credentials'
+      fullPath: '/student/credentials'
+      preLoaderRoute: typeof StudentCredentialsRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/education': {
+      id: '/student/education'
+      path: '/education'
+      fullPath: '/student/education'
+      preLoaderRoute: typeof StudentEducationRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/internships': {
+      id: '/student/internships'
+      path: '/internships'
+      fullPath: '/student/internships'
+      preLoaderRoute: typeof StudentInternshipsRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/profile': {
+      id: '/student/profile'
+      path: '/profile'
+      fullPath: '/student/profile'
+      preLoaderRoute: typeof StudentProfileRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/projects': {
+      id: '/student/projects'
+      path: '/projects'
+      fullPath: '/student/projects'
+      preLoaderRoute: typeof StudentProjectsRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/settings': {
+      id: '/student/settings'
+      path: '/settings'
+      fullPath: '/student/settings'
+      preLoaderRoute: typeof StudentSettingsRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/skills': {
+      id: '/student/skills'
+      path: '/skills'
+      fullPath: '/student/skills'
+      preLoaderRoute: typeof StudentSkillsRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/verification': {
+      id: '/student/verification'
+      path: '/verification'
+      fullPath: '/student/verification'
+      preLoaderRoute: typeof StudentVerificationRouteImport
+      parentRoute: typeof StudentRoute
+    }
   }
 }
+
+interface AdminRouteChildren {
+  AdminAnalyticsRoute: typeof AdminAnalyticsRoute
+  AdminCredentialsRoute: typeof AdminCredentialsRoute
+  AdminIssuersRoute: typeof AdminIssuersRoute
+  AdminRecruitersRoute: typeof AdminRecruitersRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminStudentsRoute: typeof AdminStudentsRoute
+  AdminUsersRoute: typeof AdminUsersRoute
+  AdminVerificationRoute: typeof AdminVerificationRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAnalyticsRoute: AdminAnalyticsRoute,
+  AdminCredentialsRoute: AdminCredentialsRoute,
+  AdminIssuersRoute: AdminIssuersRoute,
+  AdminRecruitersRoute: AdminRecruitersRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  AdminStudentsRoute: AdminStudentsRoute,
+  AdminUsersRoute: AdminUsersRoute,
+  AdminVerificationRoute: AdminVerificationRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface IssuerRouteChildren {
+  IssuerCredentialsRoute: typeof IssuerCredentialsRoute
+  IssuerInternshipsRoute: typeof IssuerInternshipsRoute
+  IssuerProfileRoute: typeof IssuerProfileRoute
+  IssuerSettingsRoute: typeof IssuerSettingsRoute
+  IssuerStudentsRoute: typeof IssuerStudentsRoute
+  IssuerVerificationRoute: typeof IssuerVerificationRoute
+}
+
+const IssuerRouteChildren: IssuerRouteChildren = {
+  IssuerCredentialsRoute: IssuerCredentialsRoute,
+  IssuerInternshipsRoute: IssuerInternshipsRoute,
+  IssuerProfileRoute: IssuerProfileRoute,
+  IssuerSettingsRoute: IssuerSettingsRoute,
+  IssuerStudentsRoute: IssuerStudentsRoute,
+  IssuerVerificationRoute: IssuerVerificationRoute,
+}
+
+const IssuerRouteWithChildren =
+  IssuerRoute._addFileChildren(IssuerRouteChildren)
+
+interface RecruiterRouteChildren {
+  RecruiterJobMatchingRoute: typeof RecruiterJobMatchingRoute
+  RecruiterSearchRoute: typeof RecruiterSearchRoute
+  RecruiterSettingsRoute: typeof RecruiterSettingsRoute
+  RecruiterStudentsRoute: typeof RecruiterStudentsRoute
+  RecruiterVerifyRoute: typeof RecruiterVerifyRoute
+}
+
+const RecruiterRouteChildren: RecruiterRouteChildren = {
+  RecruiterJobMatchingRoute: RecruiterJobMatchingRoute,
+  RecruiterSearchRoute: RecruiterSearchRoute,
+  RecruiterSettingsRoute: RecruiterSettingsRoute,
+  RecruiterStudentsRoute: RecruiterStudentsRoute,
+  RecruiterVerifyRoute: RecruiterVerifyRoute,
+}
+
+const RecruiterRouteWithChildren = RecruiterRoute._addFileChildren(
+  RecruiterRouteChildren,
+)
+
+interface StudentRouteChildren {
+  StudentCredentialsRoute: typeof StudentCredentialsRoute
+  StudentEducationRoute: typeof StudentEducationRoute
+  StudentInternshipsRoute: typeof StudentInternshipsRoute
+  StudentProfileRoute: typeof StudentProfileRoute
+  StudentProjectsRoute: typeof StudentProjectsRoute
+  StudentSettingsRoute: typeof StudentSettingsRoute
+  StudentSkillsRoute: typeof StudentSkillsRoute
+  StudentVerificationRoute: typeof StudentVerificationRoute
+}
+
+const StudentRouteChildren: StudentRouteChildren = {
+  StudentCredentialsRoute: StudentCredentialsRoute,
+  StudentEducationRoute: StudentEducationRoute,
+  StudentInternshipsRoute: StudentInternshipsRoute,
+  StudentProfileRoute: StudentProfileRoute,
+  StudentProjectsRoute: StudentProjectsRoute,
+  StudentSettingsRoute: StudentSettingsRoute,
+  StudentSkillsRoute: StudentSkillsRoute,
+  StudentVerificationRoute: StudentVerificationRoute,
+}
+
+const StudentRouteWithChildren =
+  StudentRoute._addFileChildren(StudentRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  AdminRoute: AdminRoute,
+  AdminRoute: AdminRouteWithChildren,
   ContactRoute: ContactRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   HowItWorksRoute: HowItWorksRoute,
-  IssuerRoute: IssuerRoute,
+  IssuerRoute: IssuerRouteWithChildren,
   LoginRoute: LoginRoute,
   PrivacyRoute: PrivacyRoute,
-  RecruiterRoute: RecruiterRoute,
+  RecruiterRoute: RecruiterRouteWithChildren,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
-  StudentRoute: StudentRoute,
+  StudentRoute: StudentRouteWithChildren,
   TermsRoute: TermsRoute,
   VerifyRoute: VerifyRoute,
 }
