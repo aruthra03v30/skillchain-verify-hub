@@ -14,16 +14,555 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      credentials: {
+        Row: {
+          blockchain_network: string | null
+          blockchain_transaction_id: string | null
+          created_at: string
+          credential_type: string
+          description: string | null
+          document_hash: string | null
+          document_url: string | null
+          expiry_date: string | null
+          id: string
+          issue_date: string | null
+          issuer_id: string | null
+          status: Database["public"]["Enums"]["credential_status"]
+          student_id: string
+          title: string
+          updated_at: string
+          verification_url: string | null
+          wallet_address: string | null
+        }
+        Insert: {
+          blockchain_network?: string | null
+          blockchain_transaction_id?: string | null
+          created_at?: string
+          credential_type?: string
+          description?: string | null
+          document_hash?: string | null
+          document_url?: string | null
+          expiry_date?: string | null
+          id?: string
+          issue_date?: string | null
+          issuer_id?: string | null
+          status?: Database["public"]["Enums"]["credential_status"]
+          student_id: string
+          title: string
+          updated_at?: string
+          verification_url?: string | null
+          wallet_address?: string | null
+        }
+        Update: {
+          blockchain_network?: string | null
+          blockchain_transaction_id?: string | null
+          created_at?: string
+          credential_type?: string
+          description?: string | null
+          document_hash?: string | null
+          document_url?: string | null
+          expiry_date?: string | null
+          id?: string
+          issue_date?: string | null
+          issuer_id?: string | null
+          status?: Database["public"]["Enums"]["credential_status"]
+          student_id?: string
+          title?: string
+          updated_at?: string
+          verification_url?: string | null
+          wallet_address?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "credentials_issuer_id_fkey"
+            columns: ["issuer_id"]
+            isOneToOne: false
+            referencedRelation: "issuers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "credentials_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      education: {
+        Row: {
+          created_at: string
+          degree: string | null
+          end_year: number | null
+          field_of_study: string | null
+          grade: string | null
+          id: string
+          institution: string
+          start_year: number | null
+          student_id: string
+        }
+        Insert: {
+          created_at?: string
+          degree?: string | null
+          end_year?: number | null
+          field_of_study?: string | null
+          grade?: string | null
+          id?: string
+          institution: string
+          start_year?: number | null
+          student_id: string
+        }
+        Update: {
+          created_at?: string
+          degree?: string | null
+          end_year?: number | null
+          field_of_study?: string | null
+          grade?: string | null
+          id?: string
+          institution?: string
+          start_year?: number | null
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "education_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      internships: {
+        Row: {
+          company_name: string
+          created_at: string
+          description: string | null
+          end_date: string | null
+          id: string
+          issuer_id: string | null
+          role: string
+          skills_used: string[]
+          start_date: string | null
+          student_id: string
+          updated_at: string
+          verification_status: Database["public"]["Enums"]["verification_status"]
+        }
+        Insert: {
+          company_name: string
+          created_at?: string
+          description?: string | null
+          end_date?: string | null
+          id?: string
+          issuer_id?: string | null
+          role: string
+          skills_used?: string[]
+          start_date?: string | null
+          student_id: string
+          updated_at?: string
+          verification_status?: Database["public"]["Enums"]["verification_status"]
+        }
+        Update: {
+          company_name?: string
+          created_at?: string
+          description?: string | null
+          end_date?: string | null
+          id?: string
+          issuer_id?: string | null
+          role?: string
+          skills_used?: string[]
+          start_date?: string | null
+          student_id?: string
+          updated_at?: string
+          verification_status?: Database["public"]["Enums"]["verification_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "internships_issuer_id_fkey"
+            columns: ["issuer_id"]
+            isOneToOne: false
+            referencedRelation: "issuers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "internships_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      issuers: {
+        Row: {
+          created_at: string
+          id: string
+          organization_description: string | null
+          organization_email: string | null
+          organization_name: string
+          organization_type: string | null
+          profile_id: string
+          updated_at: string
+          verification_status: Database["public"]["Enums"]["org_status"]
+          website: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          organization_description?: string | null
+          organization_email?: string | null
+          organization_name?: string
+          organization_type?: string | null
+          profile_id: string
+          updated_at?: string
+          verification_status?: Database["public"]["Enums"]["org_status"]
+          website?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          organization_description?: string | null
+          organization_email?: string | null
+          organization_name?: string
+          organization_type?: string | null
+          profile_id?: string
+          updated_at?: string
+          verification_status?: Database["public"]["Enums"]["org_status"]
+          website?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "issuers_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          bio: string | null
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          location: string | null
+          phone: string | null
+          profile_photo: string | null
+          role: Database["public"]["Enums"]["app_role"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          bio?: string | null
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          location?: string | null
+          phone?: string | null
+          profile_photo?: string | null
+          role?: Database["public"]["Enums"]["app_role"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          bio?: string | null
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          location?: string | null
+          phone?: string | null
+          profile_photo?: string | null
+          role?: Database["public"]["Enums"]["app_role"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      projects: {
+        Row: {
+          created_at: string
+          description: string | null
+          github_url: string | null
+          id: string
+          project_url: string | null
+          student_id: string
+          technologies: string[]
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          github_url?: string | null
+          id?: string
+          project_url?: string | null
+          student_id: string
+          technologies?: string[]
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          github_url?: string | null
+          id?: string
+          project_url?: string | null
+          student_id?: string
+          technologies?: string[]
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "projects_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recruiters: {
+        Row: {
+          company_email: string | null
+          company_name: string | null
+          created_at: string
+          designation: string | null
+          id: string
+          profile_id: string
+          updated_at: string
+        }
+        Insert: {
+          company_email?: string | null
+          company_name?: string | null
+          created_at?: string
+          designation?: string | null
+          id?: string
+          profile_id: string
+          updated_at?: string
+        }
+        Update: {
+          company_email?: string | null
+          company_name?: string | null
+          created_at?: string
+          designation?: string | null
+          id?: string
+          profile_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recruiters_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      skills: {
+        Row: {
+          category: string | null
+          created_at: string
+          id: string
+          proficiency_level: string | null
+          skill_name: string
+          source: Database["public"]["Enums"]["skill_source"]
+          student_id: string
+          updated_at: string
+          verification_status: Database["public"]["Enums"]["verification_status"]
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          id?: string
+          proficiency_level?: string | null
+          skill_name: string
+          source?: Database["public"]["Enums"]["skill_source"]
+          student_id: string
+          updated_at?: string
+          verification_status?: Database["public"]["Enums"]["verification_status"]
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          id?: string
+          proficiency_level?: string | null
+          skill_name?: string
+          source?: Database["public"]["Enums"]["skill_source"]
+          student_id?: string
+          updated_at?: string
+          verification_status?: Database["public"]["Enums"]["verification_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "skills_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      students: {
+        Row: {
+          cgpa: number | null
+          created_at: string
+          degree: string | null
+          department: string | null
+          graduation_year: number | null
+          id: string
+          institution: string | null
+          profile_id: string
+          public_profile_enabled: boolean
+          student_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          cgpa?: number | null
+          created_at?: string
+          degree?: string | null
+          department?: string | null
+          graduation_year?: number | null
+          id?: string
+          institution?: string | null
+          profile_id: string
+          public_profile_enabled?: boolean
+          student_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          cgpa?: number | null
+          created_at?: string
+          degree?: string | null
+          department?: string | null
+          graduation_year?: number | null
+          id?: string
+          institution?: string | null
+          profile_id?: string
+          public_profile_enabled?: boolean
+          student_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "students_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      verification_logs: {
+        Row: {
+          credential_id: string | null
+          id: string
+          verification_method: string
+          verification_result: string
+          verified_at: string
+          verifier_id: string | null
+        }
+        Insert: {
+          credential_id?: string | null
+          id?: string
+          verification_method?: string
+          verification_result: string
+          verified_at?: string
+          verifier_id?: string | null
+        }
+        Update: {
+          credential_id?: string | null
+          id?: string
+          verification_method?: string
+          verification_result?: string
+          verified_at?: string
+          verifier_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "verification_logs_credential_id_fkey"
+            columns: ["credential_id"]
+            isOneToOne: false
+            referencedRelation: "credentials"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      current_issuer_id: { Args: never; Returns: string }
+      current_profile_id: { Args: never; Returns: string }
+      current_student_id: { Args: never; Returns: string }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_public_student: { Args: { _student_id: string }; Returns: boolean }
+      verify_credential: {
+        Args: { _credential_id: string }
+        Returns: {
+          credential_type: string
+          description: string
+          document_hash: string
+          expiry_date: string
+          id: string
+          issue_date: string
+          issuer_name: string
+          status: Database["public"]["Enums"]["credential_status"]
+          student_name: string
+          title: string
+        }[]
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "student" | "issuer" | "recruiter" | "admin"
+      credential_status:
+        | "pending"
+        | "valid"
+        | "expired"
+        | "revoked"
+        | "rejected"
+      org_status: "pending" | "approved" | "rejected"
+      skill_source:
+        | "student"
+        | "certificate"
+        | "internship"
+        | "project"
+        | "assessment"
+        | "issuer"
+      verification_status: "self_declared" | "pending" | "verified" | "rejected"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +689,19 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["student", "issuer", "recruiter", "admin"],
+      credential_status: ["pending", "valid", "expired", "revoked", "rejected"],
+      org_status: ["pending", "approved", "rejected"],
+      skill_source: [
+        "student",
+        "certificate",
+        "internship",
+        "project",
+        "assessment",
+        "issuer",
+      ],
+      verification_status: ["self_declared", "pending", "verified", "rejected"],
+    },
   },
 } as const
