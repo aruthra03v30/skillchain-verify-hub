@@ -36,6 +36,7 @@ import { Route as AdminVerificationRouteImport } from './routes/admin.verificati
 import { Route as IssuerCredentialsRouteImport } from './routes/issuer.credentials'
 import { Route as IssuerDashboardRouteImport } from './routes/issuer.dashboard'
 import { Route as IssuerInternshipsRouteImport } from './routes/issuer.internships'
+import { Route as IssuerIssueRouteImport } from './routes/issuer.issue'
 import { Route as IssuerProfileRouteImport } from './routes/issuer.profile'
 import { Route as IssuerSettingsRouteImport } from './routes/issuer.settings'
 import { Route as IssuerStudentsRouteImport } from './routes/issuer.students'
@@ -191,6 +192,11 @@ const IssuerInternshipsRoute = IssuerInternshipsRouteImport.update({
   path: '/internships',
   getParentRoute: () => IssuerRoute,
 } as any)
+const IssuerIssueRoute = IssuerIssueRouteImport.update({
+  id: '/issue',
+  path: '/issue',
+  getParentRoute: () => IssuerRoute,
+} as any)
 const IssuerProfileRoute = IssuerProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -315,6 +321,7 @@ export interface FileRoutesByFullPath {
   '/issuer/credentials': typeof IssuerCredentialsRoute
   '/issuer/dashboard': typeof IssuerDashboardRoute
   '/issuer/internships': typeof IssuerInternshipsRoute
+  '/issuer/issue': typeof IssuerIssueRoute
   '/issuer/profile': typeof IssuerProfileRoute
   '/issuer/settings': typeof IssuerSettingsRoute
   '/issuer/students': typeof IssuerStudentsRoute
@@ -363,6 +370,7 @@ export interface FileRoutesByTo {
   '/issuer/credentials': typeof IssuerCredentialsRoute
   '/issuer/dashboard': typeof IssuerDashboardRoute
   '/issuer/internships': typeof IssuerInternshipsRoute
+  '/issuer/issue': typeof IssuerIssueRoute
   '/issuer/profile': typeof IssuerProfileRoute
   '/issuer/settings': typeof IssuerSettingsRoute
   '/issuer/students': typeof IssuerStudentsRoute
@@ -412,6 +420,7 @@ export interface FileRoutesById {
   '/issuer/credentials': typeof IssuerCredentialsRoute
   '/issuer/dashboard': typeof IssuerDashboardRoute
   '/issuer/internships': typeof IssuerInternshipsRoute
+  '/issuer/issue': typeof IssuerIssueRoute
   '/issuer/profile': typeof IssuerProfileRoute
   '/issuer/settings': typeof IssuerSettingsRoute
   '/issuer/students': typeof IssuerStudentsRoute
@@ -462,6 +471,7 @@ export interface FileRouteTypes {
     | '/issuer/credentials'
     | '/issuer/dashboard'
     | '/issuer/internships'
+    | '/issuer/issue'
     | '/issuer/profile'
     | '/issuer/settings'
     | '/issuer/students'
@@ -510,6 +520,7 @@ export interface FileRouteTypes {
     | '/issuer/credentials'
     | '/issuer/dashboard'
     | '/issuer/internships'
+    | '/issuer/issue'
     | '/issuer/profile'
     | '/issuer/settings'
     | '/issuer/students'
@@ -558,6 +569,7 @@ export interface FileRouteTypes {
     | '/issuer/credentials'
     | '/issuer/dashboard'
     | '/issuer/internships'
+    | '/issuer/issue'
     | '/issuer/profile'
     | '/issuer/settings'
     | '/issuer/students'
@@ -788,6 +800,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IssuerInternshipsRouteImport
       parentRoute: typeof IssuerRoute
     }
+    '/issuer/issue': {
+      id: '/issuer/issue'
+      path: '/issue'
+      fullPath: '/issuer/issue'
+      preLoaderRoute: typeof IssuerIssueRouteImport
+      parentRoute: typeof IssuerRoute
+    }
     '/issuer/profile': {
       id: '/issuer/profile'
       path: '/profile'
@@ -954,6 +973,7 @@ interface IssuerRouteChildren {
   IssuerCredentialsRoute: typeof IssuerCredentialsRoute
   IssuerDashboardRoute: typeof IssuerDashboardRoute
   IssuerInternshipsRoute: typeof IssuerInternshipsRoute
+  IssuerIssueRoute: typeof IssuerIssueRoute
   IssuerProfileRoute: typeof IssuerProfileRoute
   IssuerSettingsRoute: typeof IssuerSettingsRoute
   IssuerStudentsRoute: typeof IssuerStudentsRoute
@@ -964,6 +984,7 @@ const IssuerRouteChildren: IssuerRouteChildren = {
   IssuerCredentialsRoute: IssuerCredentialsRoute,
   IssuerDashboardRoute: IssuerDashboardRoute,
   IssuerInternshipsRoute: IssuerInternshipsRoute,
+  IssuerIssueRoute: IssuerIssueRoute,
   IssuerProfileRoute: IssuerProfileRoute,
   IssuerSettingsRoute: IssuerSettingsRoute,
   IssuerStudentsRoute: IssuerStudentsRoute,
