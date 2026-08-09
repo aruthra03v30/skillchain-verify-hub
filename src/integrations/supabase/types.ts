@@ -16,8 +16,12 @@ export type Database = {
     Tables: {
       credentials: {
         Row: {
+          block_number: number | null
           blockchain_network: string | null
           blockchain_transaction_id: string | null
+          chain_id: number | null
+          confirmed_at: string | null
+          contract_address: string | null
           created_at: string
           credential_type: string
           description: string | null
@@ -27,6 +31,7 @@ export type Database = {
           id: string
           issue_date: string | null
           issuer_id: string | null
+          on_chain_confirmed: boolean
           status: Database["public"]["Enums"]["credential_status"]
           student_id: string
           title: string
@@ -35,8 +40,12 @@ export type Database = {
           wallet_address: string | null
         }
         Insert: {
+          block_number?: number | null
           blockchain_network?: string | null
           blockchain_transaction_id?: string | null
+          chain_id?: number | null
+          confirmed_at?: string | null
+          contract_address?: string | null
           created_at?: string
           credential_type?: string
           description?: string | null
@@ -46,6 +55,7 @@ export type Database = {
           id?: string
           issue_date?: string | null
           issuer_id?: string | null
+          on_chain_confirmed?: boolean
           status?: Database["public"]["Enums"]["credential_status"]
           student_id: string
           title: string
@@ -54,8 +64,12 @@ export type Database = {
           wallet_address?: string | null
         }
         Update: {
+          block_number?: number | null
           blockchain_network?: string | null
           blockchain_transaction_id?: string | null
+          chain_id?: number | null
+          confirmed_at?: string | null
+          contract_address?: string | null
           created_at?: string
           credential_type?: string
           description?: string | null
@@ -65,6 +79,7 @@ export type Database = {
           id?: string
           issue_date?: string | null
           issuer_id?: string | null
+          on_chain_confirmed?: boolean
           status?: Database["public"]["Enums"]["credential_status"]
           student_id?: string
           title?: string
@@ -522,6 +537,12 @@ export type Database = {
       current_issuer_id: { Args: never; Returns: string }
       current_profile_id: { Args: never; Returns: string }
       current_student_id: { Args: never; Returns: string }
+      find_credential_by_hash: {
+        Args: { _document_hash: string }
+        Returns: {
+          id: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -533,6 +554,12 @@ export type Database = {
       verify_credential: {
         Args: { _credential_id: string }
         Returns: {
+          block_number: number
+          blockchain_network: string
+          blockchain_transaction_id: string
+          chain_id: number
+          confirmed_at: string
+          contract_address: string
           credential_type: string
           description: string
           document_hash: string
@@ -540,9 +567,11 @@ export type Database = {
           id: string
           issue_date: string
           issuer_name: string
+          on_chain_confirmed: boolean
           status: Database["public"]["Enums"]["credential_status"]
           student_name: string
           title: string
+          wallet_address: string
         }[]
       }
     }
