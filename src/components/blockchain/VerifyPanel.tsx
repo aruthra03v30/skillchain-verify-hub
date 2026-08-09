@@ -20,7 +20,7 @@ export function VerifyPanel({ initialCredentialId = "" }: { initialCredentialId?
   const [formError, setFormError] = useState<string | null>(null);
 
   const verify = useMutation({
-    mutationFn: async (input: { id?: string; hash?: string; withId?: string }) => {
+    mutationFn: async (input: { id?: string | undefined; hash?: string | null | undefined }) => {
       if (input.id) return verifyByCredentialId(input.id, input.hash ?? null);
       return verifyByDocumentHash(input.hash!);
     },
@@ -67,7 +67,7 @@ export function VerifyPanel({ initialCredentialId = "" }: { initialCredentialId?
                     return;
                   }
                   setFormError(null);
-                  verify.mutate({ id: value, hash: uploadHash ?? undefined });
+                  verify.mutate({ id: value, hash: uploadHash });
                 }}
                 className="flex flex-col gap-4 sm:flex-row sm:items-end"
               >
