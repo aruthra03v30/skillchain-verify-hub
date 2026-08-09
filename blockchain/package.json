@@ -1,0 +1,17 @@
+{
+  "name": "skillchain-blockchain",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Hardhat workspace for the SkillChainCredential smart contract",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy:localhost": "hardhat run scripts/deploy.js --network localhost",
+    "authorize:localhost": "hardhat run scripts/authorize.js --network localhost"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.22.17"
+  }
+}

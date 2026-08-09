@@ -40,4 +40,4 @@ export const STATUS_LABEL: Record<string, string> = {
  * Keep this flag as the single source of truth so UI never claims
  * blockchain verification before a real smart contract is connected.
  */
-export const BLOCKCHAIN_ENABLED = false;
+export const BLOCKCHAIN_ENABLED = true;
