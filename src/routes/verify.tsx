@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { VerifyPanel } from "@/components/blockchain/VerifyPanel";
 
-type Search = { credentialId?: string };
+type Search = { credentialId?: string | undefined };
 
 export const Route = createFileRoute("/verify")({
   validateSearch: (search: Record<string, unknown>): Search => ({
