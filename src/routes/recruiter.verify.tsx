@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/common/PageHeader";
-import { EmptyState } from "@/components/common/States";
+import { VerifyPanel } from "@/components/blockchain/VerifyPanel";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { ShieldCheck } from "lucide-react";
 
 export const Route = createFileRoute("/recruiter/verify")({
   component: Page,
@@ -8,12 +10,20 @@ export const Route = createFileRoute("/recruiter/verify")({
 
 function Page() {
   return (
-    <>
-      <PageHeader title="Verify credential" description="Check a credential by ID." />
-      <EmptyState
-        title="Module ready for content"
-        description="This recruiter module is wired into the SkillChain routing, layout and access-control foundation. Its data screens are built out in the next iteration."
+    <div className="space-y-6">
+      <PageHeader
+        title="Verify credential"
+        description="Check a candidate's credential by ID or by uploading their certificate."
       />
-    </>
+      <Alert>
+        <ShieldCheck className="h-4 w-4" />
+        <AlertTitle>Read-only verification</AlertTitle>
+        <AlertDescription className="text-muted-foreground">
+          Recruiters can verify credentials but can never issue, edit or revoke them — those actions
+          are restricted to the issuing organisation's authorized wallet.
+        </AlertDescription>
+      </Alert>
+      <VerifyPanel />
+    </div>
   );
 }
