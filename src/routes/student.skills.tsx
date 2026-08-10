@@ -135,7 +135,10 @@ function Page() {
                 onChange={async (e) => {
                   const file = e.target.files?.[0];
                   if (!file) return;
-                  if (file.size > 1_000_000) return toast.error("Please upload a file under 1 MB.");
+                  if (file.size > 1_000_000) {
+                    toast.error("Please upload a file under 1 MB.");
+                    return;
+                  }
                   setResume(await file.text());
                 }}
               />
@@ -199,8 +202,14 @@ function Page() {
             disabled={!manual.trim() || save.isPending}
             onClick={() => {
               const n = normalizeSkill(manual);
-              if (!n) return toast.error("That does not look like a valid skill name.");
-              if (existing.has(n.name.toLowerCase())) return toast.info("That skill is already listed.");
+              if (!n) {
+                toast.error("That does not look like a valid skill name.");
+                return;
+              }
+              if (existing.has(n.name.toLowerCase())) {
+                toast.info("That skill is already listed.");
+                return;
+              }
               save.mutate([{ name: n.name, category: n.category, confidence: 1, source: "student" }]);
               setManual("");
             }}
