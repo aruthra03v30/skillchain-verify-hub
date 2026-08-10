@@ -54,6 +54,7 @@ import { Route as StudentInternshipsRouteImport } from './routes/student.interns
 import { Route as StudentProfileRouteImport } from './routes/student.profile'
 import { Route as StudentProjectsRouteImport } from './routes/student.projects'
 import { Route as StudentSettingsRouteImport } from './routes/student.settings'
+import { Route as StudentSkillProfileRouteImport } from './routes/student.skill-profile'
 import { Route as StudentSkillsRouteImport } from './routes/student.skills'
 import { Route as StudentVerificationRouteImport } from './routes/student.verification'
 
@@ -282,6 +283,11 @@ const StudentSettingsRoute = StudentSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => StudentRoute,
 } as any)
+const StudentSkillProfileRoute = StudentSkillProfileRouteImport.update({
+  id: '/skill-profile',
+  path: '/skill-profile',
+  getParentRoute: () => StudentRoute,
+} as any)
 const StudentSkillsRoute = StudentSkillsRouteImport.update({
   id: '/skills',
   path: '/skills',
@@ -339,6 +345,7 @@ export interface FileRoutesByFullPath {
   '/student/profile': typeof StudentProfileRoute
   '/student/projects': typeof StudentProjectsRoute
   '/student/settings': typeof StudentSettingsRoute
+  '/student/skill-profile': typeof StudentSkillProfileRoute
   '/student/skills': typeof StudentSkillsRoute
   '/student/verification': typeof StudentVerificationRoute
 }
@@ -388,6 +395,7 @@ export interface FileRoutesByTo {
   '/student/profile': typeof StudentProfileRoute
   '/student/projects': typeof StudentProjectsRoute
   '/student/settings': typeof StudentSettingsRoute
+  '/student/skill-profile': typeof StudentSkillProfileRoute
   '/student/skills': typeof StudentSkillsRoute
   '/student/verification': typeof StudentVerificationRoute
 }
@@ -438,6 +446,7 @@ export interface FileRoutesById {
   '/student/profile': typeof StudentProfileRoute
   '/student/projects': typeof StudentProjectsRoute
   '/student/settings': typeof StudentSettingsRoute
+  '/student/skill-profile': typeof StudentSkillProfileRoute
   '/student/skills': typeof StudentSkillsRoute
   '/student/verification': typeof StudentVerificationRoute
 }
@@ -489,6 +498,7 @@ export interface FileRouteTypes {
     | '/student/profile'
     | '/student/projects'
     | '/student/settings'
+    | '/student/skill-profile'
     | '/student/skills'
     | '/student/verification'
   fileRoutesByTo: FileRoutesByTo
@@ -538,6 +548,7 @@ export interface FileRouteTypes {
     | '/student/profile'
     | '/student/projects'
     | '/student/settings'
+    | '/student/skill-profile'
     | '/student/skills'
     | '/student/verification'
   id:
@@ -587,6 +598,7 @@ export interface FileRouteTypes {
     | '/student/profile'
     | '/student/projects'
     | '/student/settings'
+    | '/student/skill-profile'
     | '/student/skills'
     | '/student/verification'
   fileRoutesById: FileRoutesById
@@ -926,6 +938,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudentSettingsRouteImport
       parentRoute: typeof StudentRoute
     }
+    '/student/skill-profile': {
+      id: '/student/skill-profile'
+      path: '/skill-profile'
+      fullPath: '/student/skill-profile'
+      preLoaderRoute: typeof StudentSkillProfileRouteImport
+      parentRoute: typeof StudentRoute
+    }
     '/student/skills': {
       id: '/student/skills'
       path: '/skills'
@@ -1024,6 +1043,7 @@ interface StudentRouteChildren {
   StudentProfileRoute: typeof StudentProfileRoute
   StudentProjectsRoute: typeof StudentProjectsRoute
   StudentSettingsRoute: typeof StudentSettingsRoute
+  StudentSkillProfileRoute: typeof StudentSkillProfileRoute
   StudentSkillsRoute: typeof StudentSkillsRoute
   StudentVerificationRoute: typeof StudentVerificationRoute
 }
@@ -1036,6 +1056,7 @@ const StudentRouteChildren: StudentRouteChildren = {
   StudentProfileRoute: StudentProfileRoute,
   StudentProjectsRoute: StudentProjectsRoute,
   StudentSettingsRoute: StudentSettingsRoute,
+  StudentSkillProfileRoute: StudentSkillProfileRoute,
   StudentSkillsRoute: StudentSkillsRoute,
   StudentVerificationRoute: StudentVerificationRoute,
 }
