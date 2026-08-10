@@ -14,6 +14,41 @@ export type Database = {
   }
   public: {
     Tables: {
+      career_goals: {
+        Row: {
+          created_at: string
+          id: string
+          is_primary: boolean
+          notes: string | null
+          student_id: string
+          target_role: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_primary?: boolean
+          notes?: string | null
+          student_id: string
+          target_role: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_primary?: boolean
+          notes?: string | null
+          student_id?: string
+          target_role?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "career_goals_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       credentials: {
         Row: {
           block_number: number | null
@@ -255,6 +290,177 @@ export type Database = {
           },
         ]
       }
+      job_applications: {
+        Row: {
+          created_at: string
+          id: string
+          job_id: string
+          match_score: number | null
+          note: string | null
+          status: string
+          student_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          job_id: string
+          match_score?: number | null
+          note?: string | null
+          status?: string
+          student_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          job_id?: string
+          match_score?: number | null
+          note?: string | null
+          status?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_applications_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "job_opportunities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "job_applications_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      job_opportunities: {
+        Row: {
+          application_url: string | null
+          company: string
+          created_at: string
+          deadline: string | null
+          description: string | null
+          experience_level: string
+          id: string
+          is_open: boolean
+          location: string | null
+          opportunity_type: string
+          posted_date: string
+          recruiter_id: string
+          title: string
+          updated_at: string
+          work_type: string
+        }
+        Insert: {
+          application_url?: string | null
+          company: string
+          created_at?: string
+          deadline?: string | null
+          description?: string | null
+          experience_level?: string
+          id?: string
+          is_open?: boolean
+          location?: string | null
+          opportunity_type?: string
+          posted_date?: string
+          recruiter_id: string
+          title: string
+          updated_at?: string
+          work_type?: string
+        }
+        Update: {
+          application_url?: string | null
+          company?: string
+          created_at?: string
+          deadline?: string | null
+          description?: string | null
+          experience_level?: string
+          id?: string
+          is_open?: boolean
+          location?: string | null
+          opportunity_type?: string
+          posted_date?: string
+          recruiter_id?: string
+          title?: string
+          updated_at?: string
+          work_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_opportunities_recruiter_id_fkey"
+            columns: ["recruiter_id"]
+            isOneToOne: false
+            referencedRelation: "recruiters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      job_preferred_skills: {
+        Row: {
+          category: string | null
+          created_at: string
+          id: string
+          job_id: string
+          skill_name: string
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          id?: string
+          job_id: string
+          skill_name: string
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          id?: string
+          job_id?: string
+          skill_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_preferred_skills_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "job_opportunities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      job_required_skills: {
+        Row: {
+          category: string | null
+          created_at: string
+          id: string
+          job_id: string
+          skill_name: string
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          id?: string
+          job_id: string
+          skill_name: string
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          id?: string
+          job_id?: string
+          skill_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_required_skills_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "job_opportunities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           bio: string | null
@@ -382,7 +588,10 @@ export type Database = {
       skills: {
         Row: {
           category: string | null
+          confidence: number | null
           created_at: string
+          credential_id: string | null
+          extraction_note: string | null
           id: string
           proficiency_level: string | null
           skill_name: string
@@ -390,10 +599,14 @@ export type Database = {
           student_id: string
           updated_at: string
           verification_status: Database["public"]["Enums"]["verification_status"]
+          verified_at: string | null
         }
         Insert: {
           category?: string | null
+          confidence?: number | null
           created_at?: string
+          credential_id?: string | null
+          extraction_note?: string | null
           id?: string
           proficiency_level?: string | null
           skill_name: string
@@ -401,10 +614,14 @@ export type Database = {
           student_id: string
           updated_at?: string
           verification_status?: Database["public"]["Enums"]["verification_status"]
+          verified_at?: string | null
         }
         Update: {
           category?: string | null
+          confidence?: number | null
           created_at?: string
+          credential_id?: string | null
+          extraction_note?: string | null
           id?: string
           proficiency_level?: string | null
           skill_name?: string
@@ -412,8 +629,16 @@ export type Database = {
           student_id?: string
           updated_at?: string
           verification_status?: Database["public"]["Enums"]["verification_status"]
+          verified_at?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "skills_credential_id_fkey"
+            columns: ["credential_id"]
+            isOneToOne: false
+            referencedRelation: "credentials"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "skills_student_id_fkey"
             columns: ["student_id"]

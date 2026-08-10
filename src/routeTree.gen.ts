@@ -54,6 +54,8 @@ import { Route as StudentInternshipsRouteImport } from './routes/student.interns
 import { Route as StudentProfileRouteImport } from './routes/student.profile'
 import { Route as StudentProjectsRouteImport } from './routes/student.projects'
 import { Route as StudentSettingsRouteImport } from './routes/student.settings'
+import { Route as StudentSkillGapRouteImport } from './routes/student.skill-gap'
+import { Route as StudentSkillProfileRouteImport } from './routes/student.skill-profile'
 import { Route as StudentSkillsRouteImport } from './routes/student.skills'
 import { Route as StudentVerificationRouteImport } from './routes/student.verification'
 
@@ -282,6 +284,16 @@ const StudentSettingsRoute = StudentSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => StudentRoute,
 } as any)
+const StudentSkillGapRoute = StudentSkillGapRouteImport.update({
+  id: '/skill-gap',
+  path: '/skill-gap',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentSkillProfileRoute = StudentSkillProfileRouteImport.update({
+  id: '/skill-profile',
+  path: '/skill-profile',
+  getParentRoute: () => StudentRoute,
+} as any)
 const StudentSkillsRoute = StudentSkillsRouteImport.update({
   id: '/skills',
   path: '/skills',
@@ -339,6 +351,8 @@ export interface FileRoutesByFullPath {
   '/student/profile': typeof StudentProfileRoute
   '/student/projects': typeof StudentProjectsRoute
   '/student/settings': typeof StudentSettingsRoute
+  '/student/skill-gap': typeof StudentSkillGapRoute
+  '/student/skill-profile': typeof StudentSkillProfileRoute
   '/student/skills': typeof StudentSkillsRoute
   '/student/verification': typeof StudentVerificationRoute
 }
@@ -388,6 +402,8 @@ export interface FileRoutesByTo {
   '/student/profile': typeof StudentProfileRoute
   '/student/projects': typeof StudentProjectsRoute
   '/student/settings': typeof StudentSettingsRoute
+  '/student/skill-gap': typeof StudentSkillGapRoute
+  '/student/skill-profile': typeof StudentSkillProfileRoute
   '/student/skills': typeof StudentSkillsRoute
   '/student/verification': typeof StudentVerificationRoute
 }
@@ -438,6 +454,8 @@ export interface FileRoutesById {
   '/student/profile': typeof StudentProfileRoute
   '/student/projects': typeof StudentProjectsRoute
   '/student/settings': typeof StudentSettingsRoute
+  '/student/skill-gap': typeof StudentSkillGapRoute
+  '/student/skill-profile': typeof StudentSkillProfileRoute
   '/student/skills': typeof StudentSkillsRoute
   '/student/verification': typeof StudentVerificationRoute
 }
@@ -489,6 +507,8 @@ export interface FileRouteTypes {
     | '/student/profile'
     | '/student/projects'
     | '/student/settings'
+    | '/student/skill-gap'
+    | '/student/skill-profile'
     | '/student/skills'
     | '/student/verification'
   fileRoutesByTo: FileRoutesByTo
@@ -538,6 +558,8 @@ export interface FileRouteTypes {
     | '/student/profile'
     | '/student/projects'
     | '/student/settings'
+    | '/student/skill-gap'
+    | '/student/skill-profile'
     | '/student/skills'
     | '/student/verification'
   id:
@@ -587,6 +609,8 @@ export interface FileRouteTypes {
     | '/student/profile'
     | '/student/projects'
     | '/student/settings'
+    | '/student/skill-gap'
+    | '/student/skill-profile'
     | '/student/skills'
     | '/student/verification'
   fileRoutesById: FileRoutesById
@@ -926,6 +950,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudentSettingsRouteImport
       parentRoute: typeof StudentRoute
     }
+    '/student/skill-gap': {
+      id: '/student/skill-gap'
+      path: '/skill-gap'
+      fullPath: '/student/skill-gap'
+      preLoaderRoute: typeof StudentSkillGapRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/skill-profile': {
+      id: '/student/skill-profile'
+      path: '/skill-profile'
+      fullPath: '/student/skill-profile'
+      preLoaderRoute: typeof StudentSkillProfileRouteImport
+      parentRoute: typeof StudentRoute
+    }
     '/student/skills': {
       id: '/student/skills'
       path: '/skills'
@@ -1024,6 +1062,8 @@ interface StudentRouteChildren {
   StudentProfileRoute: typeof StudentProfileRoute
   StudentProjectsRoute: typeof StudentProjectsRoute
   StudentSettingsRoute: typeof StudentSettingsRoute
+  StudentSkillGapRoute: typeof StudentSkillGapRoute
+  StudentSkillProfileRoute: typeof StudentSkillProfileRoute
   StudentSkillsRoute: typeof StudentSkillsRoute
   StudentVerificationRoute: typeof StudentVerificationRoute
 }
@@ -1036,6 +1076,8 @@ const StudentRouteChildren: StudentRouteChildren = {
   StudentProfileRoute: StudentProfileRoute,
   StudentProjectsRoute: StudentProjectsRoute,
   StudentSettingsRoute: StudentSettingsRoute,
+  StudentSkillGapRoute: StudentSkillGapRoute,
+  StudentSkillProfileRoute: StudentSkillProfileRoute,
   StudentSkillsRoute: StudentSkillsRoute,
   StudentVerificationRoute: StudentVerificationRoute,
 }
@@ -1063,13 +1105,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

@@ -8,6 +8,8 @@ import {
   LayoutDashboard,
   ShieldCheck,
   Settings,
+  Sparkles,
+  Target,
   User,
 } from "lucide-react";
 import { DashboardLayout, type NavItem } from "@/components/layout/DashboardLayout";
@@ -17,6 +19,8 @@ const ITEMS: NavItem[] = [
   { to: "/student/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/student/profile", label: "Profile", icon: User },
   { to: "/student/skills", label: "Skills", icon: BadgeCheck },
+  { to: "/student/skill-profile", label: "Skill Profile", icon: Sparkles },
+  { to: "/student/skill-gap", label: "Skill Gap", icon: Target },
   { to: "/student/education", label: "Education", icon: GraduationCap },
   { to: "/student/projects", label: "Projects", icon: FolderGit2 },
   { to: "/student/internships", label: "Internships", icon: Briefcase },
