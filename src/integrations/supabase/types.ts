@@ -534,23 +534,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      current_issuer_id: { Args: never; Returns: string }
-      current_profile_id: { Args: never; Returns: string }
-      current_student_id: { Args: never; Returns: string }
       find_credential_by_hash: {
         Args: { _document_hash: string }
         Returns: {
           id: string
         }[]
       }
-      has_role: {
-        Args: {
-          _role: Database["public"]["Enums"]["app_role"]
-          _user_id: string
-        }
-        Returns: boolean
-      }
-      is_public_student: { Args: { _student_id: string }; Returns: boolean }
       verify_credential: {
         Args: { _credential_id: string }
         Returns: {
