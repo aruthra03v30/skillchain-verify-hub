@@ -1,0 +1,1 @@
+REVOKE ALL ON FUNCTION public.enforce_skill_verification() FROM PUBLIC, anon, authenticated;
