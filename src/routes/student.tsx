@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import {
   Award,
+  Bot,
   BadgeCheck,
   Briefcase,
   FolderGit2,
@@ -21,6 +22,7 @@ const ITEMS: NavItem[] = [
   { to: "/student/skills", label: "Skills", icon: BadgeCheck },
   { to: "/student/skill-profile", label: "Skill Profile", icon: Sparkles },
   { to: "/student/skill-gap", label: "Skill Gap", icon: Target },
+  { to: "/student/assistant", label: "Career Assistant", icon: Bot },
   { to: "/student/education", label: "Education", icon: GraduationCap },
   { to: "/student/projects", label: "Projects", icon: FolderGit2 },
   { to: "/student/internships", label: "Internships", icon: Briefcase },
