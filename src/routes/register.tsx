@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { supabase } from "@/integrations/supabase/client";
 import { ROLE_HOME, type AppRole } from "@/lib/types";
+import { authErrorMessage } from "@/lib/auth-errors";
 
 export const Route = createFileRoute("/register")({
   head: () => ({
@@ -84,12 +85,12 @@ function RegisterPage() {
     setLoading(false);
 
     if (error) {
-      toast.error(error.message);
+      toast.error(authErrorMessage(error));
       return;
     }
     if (!data.session) {
       setSent(true);
-      toast.success("Check your email to confirm your account.");
+      toast.success("Account created. Please verify your email before logging in.");
       return;
     }
     toast.success("Account created.");

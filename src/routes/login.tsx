@@ -9,6 +9,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { supabase } from "@/integrations/supabase/client";
 import { fetchRole } from "@/hooks/useAuth";
 import { ROLE_HOME } from "@/lib/types";
+import { authErrorMessage, classifyAuthError } from "@/lib/auth-errors";
+
 
 export const Route = createFileRoute("/login")({
   head: () => ({
@@ -30,6 +32,8 @@ function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [needsConfirmation, setNeedsConfirmation] = useState(false);
+  const [resending, setResending] = useState(false);
 
   useEffect(() => {
     void (async () => {
@@ -51,13 +55,32 @@ function LoginPage() {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     setLoading(false);
     if (error) {
-      toast.error(error.message);
+      const kind = classifyAuthError(error);
+      setNeedsConfirmation(kind === "email_not_confirmed");
+      toast.error(authErrorMessage(error));
       return;
     }
+    setNeedsConfirmation(false);
     const role = data.user ? await fetchRole(data.user.id) : null;
     toast.success("Welcome back.");
     void navigate({ to: role ? ROLE_HOME[role] : "/", replace: true });
   }
+
+  async function resendConfirmation() {
+    setResending(true);
+    const { error } = await supabase.auth.resend({
+      type: "signup",
+      email,
+      options: { emailRedirectTo: window.location.origin },
+    });
+    setResending(false);
+    if (error) {
+      toast.error(authErrorMessage(error));
+      return;
+    }
+    toast.success("Confirmation email sent. Check your inbox.");
+  }
+
 
   return (
     <PublicLayout>
@@ -102,6 +125,25 @@ function LoginPage() {
                 {loading ? "Signing in…" : "Log in"}
               </Button>
             </form>
+            {needsConfirmation ? (
+              <div className="mt-4 rounded-md border border-border bg-muted/40 p-3">
+                <p className="text-sm">
+                  Please verify your email before logging in. We sent a confirmation link to{" "}
+                  <span className="font-medium">{email}</span>.
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="mt-3"
+                  onClick={() => void resendConfirmation()}
+                  disabled={resending}
+                >
+                  {resending ? "Sending…" : "Resend confirmation email"}
+                </Button>
+              </div>
+            ) : null}
+
             <p className="mt-6 text-center text-sm text-muted-foreground">
               New to SkillChain?{" "}
               <Link to="/register" className="text-primary hover:underline">
