@@ -125,6 +125,25 @@ function LoginPage() {
                 {loading ? "Signing in…" : "Log in"}
               </Button>
             </form>
+            {needsConfirmation ? (
+              <div className="mt-4 rounded-md border border-border bg-muted/40 p-3">
+                <p className="text-sm">
+                  Please verify your email before logging in. We sent a confirmation link to{" "}
+                  <span className="font-medium">{email}</span>.
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="mt-3"
+                  onClick={() => void resendConfirmation()}
+                  disabled={resending}
+                >
+                  {resending ? "Sending…" : "Resend confirmation email"}
+                </Button>
+              </div>
+            ) : null}
+
             <p className="mt-6 text-center text-sm text-muted-foreground">
               New to SkillChain?{" "}
               <Link to="/register" className="text-primary hover:underline">
