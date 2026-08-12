@@ -30,6 +30,8 @@ function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [needsConfirmation, setNeedsConfirmation] = useState(false);
+  const [resending, setResending] = useState(false);
 
   useEffect(() => {
     void (async () => {
@@ -51,13 +53,32 @@ function LoginPage() {
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     setLoading(false);
     if (error) {
-      toast.error(error.message);
+      const kind = classifyAuthError(error);
+      setNeedsConfirmation(kind === "email_not_confirmed");
+      toast.error(authErrorMessage(error));
       return;
     }
+    setNeedsConfirmation(false);
     const role = data.user ? await fetchRole(data.user.id) : null;
     toast.success("Welcome back.");
     void navigate({ to: role ? ROLE_HOME[role] : "/", replace: true });
   }
+
+  async function resendConfirmation() {
+    setResending(true);
+    const { error } = await supabase.auth.resend({
+      type: "signup",
+      email,
+      options: { emailRedirectTo: window.location.origin },
+    });
+    setResending(false);
+    if (error) {
+      toast.error(authErrorMessage(error));
+      return;
+    }
+    toast.success("Confirmation email sent. Check your inbox.");
+  }
+
 
   return (
     <PublicLayout>
