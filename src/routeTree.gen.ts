@@ -47,6 +47,7 @@ import { Route as RecruiterSearchRouteImport } from './routes/recruiter.search'
 import { Route as RecruiterSettingsRouteImport } from './routes/recruiter.settings'
 import { Route as RecruiterStudentsRouteImport } from './routes/recruiter.students'
 import { Route as RecruiterVerifyRouteImport } from './routes/recruiter.verify'
+import { Route as StudentAssistantRouteImport } from './routes/student.assistant'
 import { Route as StudentCredentialsRouteImport } from './routes/student.credentials'
 import { Route as StudentDashboardRouteImport } from './routes/student.dashboard'
 import { Route as StudentEducationRouteImport } from './routes/student.education'
@@ -249,6 +250,11 @@ const RecruiterVerifyRoute = RecruiterVerifyRouteImport.update({
   path: '/verify',
   getParentRoute: () => RecruiterRoute,
 } as any)
+const StudentAssistantRoute = StudentAssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => StudentRoute,
+} as any)
 const StudentCredentialsRoute = StudentCredentialsRouteImport.update({
   id: '/credentials',
   path: '/credentials',
@@ -344,6 +350,7 @@ export interface FileRoutesByFullPath {
   '/recruiter/settings': typeof RecruiterSettingsRoute
   '/recruiter/students': typeof RecruiterStudentsRoute
   '/recruiter/verify': typeof RecruiterVerifyRoute
+  '/student/assistant': typeof StudentAssistantRoute
   '/student/credentials': typeof StudentCredentialsRoute
   '/student/dashboard': typeof StudentDashboardRoute
   '/student/education': typeof StudentEducationRoute
@@ -395,6 +402,7 @@ export interface FileRoutesByTo {
   '/recruiter/settings': typeof RecruiterSettingsRoute
   '/recruiter/students': typeof RecruiterStudentsRoute
   '/recruiter/verify': typeof RecruiterVerifyRoute
+  '/student/assistant': typeof StudentAssistantRoute
   '/student/credentials': typeof StudentCredentialsRoute
   '/student/dashboard': typeof StudentDashboardRoute
   '/student/education': typeof StudentEducationRoute
@@ -447,6 +455,7 @@ export interface FileRoutesById {
   '/recruiter/settings': typeof RecruiterSettingsRoute
   '/recruiter/students': typeof RecruiterStudentsRoute
   '/recruiter/verify': typeof RecruiterVerifyRoute
+  '/student/assistant': typeof StudentAssistantRoute
   '/student/credentials': typeof StudentCredentialsRoute
   '/student/dashboard': typeof StudentDashboardRoute
   '/student/education': typeof StudentEducationRoute
@@ -500,6 +509,7 @@ export interface FileRouteTypes {
     | '/recruiter/settings'
     | '/recruiter/students'
     | '/recruiter/verify'
+    | '/student/assistant'
     | '/student/credentials'
     | '/student/dashboard'
     | '/student/education'
@@ -551,6 +561,7 @@ export interface FileRouteTypes {
     | '/recruiter/settings'
     | '/recruiter/students'
     | '/recruiter/verify'
+    | '/student/assistant'
     | '/student/credentials'
     | '/student/dashboard'
     | '/student/education'
@@ -602,6 +613,7 @@ export interface FileRouteTypes {
     | '/recruiter/settings'
     | '/recruiter/students'
     | '/recruiter/verify'
+    | '/student/assistant'
     | '/student/credentials'
     | '/student/dashboard'
     | '/student/education'
@@ -901,6 +913,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecruiterVerifyRouteImport
       parentRoute: typeof RecruiterRoute
     }
+    '/student/assistant': {
+      id: '/student/assistant'
+      path: '/assistant'
+      fullPath: '/student/assistant'
+      preLoaderRoute: typeof StudentAssistantRouteImport
+      parentRoute: typeof StudentRoute
+    }
     '/student/credentials': {
       id: '/student/credentials'
       path: '/credentials'
@@ -1055,6 +1074,7 @@ const RecruiterRouteWithChildren = RecruiterRoute._addFileChildren(
 )
 
 interface StudentRouteChildren {
+  StudentAssistantRoute: typeof StudentAssistantRoute
   StudentCredentialsRoute: typeof StudentCredentialsRoute
   StudentDashboardRoute: typeof StudentDashboardRoute
   StudentEducationRoute: typeof StudentEducationRoute
@@ -1069,6 +1089,7 @@ interface StudentRouteChildren {
 }
 
 const StudentRouteChildren: StudentRouteChildren = {
+  StudentAssistantRoute: StudentAssistantRoute,
   StudentCredentialsRoute: StudentCredentialsRoute,
   StudentDashboardRoute: StudentDashboardRoute,
   StudentEducationRoute: StudentEducationRoute,
@@ -1105,13 +1126,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
