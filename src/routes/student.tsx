@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import {
   Award,
+  Bot,
   BadgeCheck,
   Briefcase,
   FolderGit2,
