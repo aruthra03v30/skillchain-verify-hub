@@ -9,6 +9,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { supabase } from "@/integrations/supabase/client";
 import { fetchRole } from "@/hooks/useAuth";
 import { ROLE_HOME } from "@/lib/types";
+import { authErrorMessage, classifyAuthError } from "@/lib/auth-errors";
+
 
 export const Route = createFileRoute("/login")({
   head: () => ({
