@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 22
       - name: Install web dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
       - name: Build web application
         run: npm run build
 
@@ -31,6 +31,6 @@ jobs:
         with:
           node-version: 20
       - name: Install contract dependencies
-        run: npm install
+        run: npm install --include=optional --no-audit --no-fund
       - name: Run smart contract tests
         run: npm test
